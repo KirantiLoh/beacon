@@ -1,0 +1,46 @@
+name: stage
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Start LocalStack
+        env:
+          LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
+        run: |
+          if [ -z "$LOCALSTACK_AUTH_TOKEN" ]; then
+            echo "::error::Add your LocalStack auth token as the repo secret LOCALSTACK_AUTH_TOKEN (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          docker run -d --name localstack -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN localstack/localstack:latest
+          for i in $(seq 1 90); do
+            curl -fs http://localhost:4566/_localstack/health >/dev/null && exit 0
+            sleep 2
+          done
+          docker logs localstack | tail -50
+          echo "::error::LocalStack did not become healthy"
+          exit 1
+
+      - name: Run stage tests
+        env:
+          AWS_ENDPOINT_URL: http://localhost:4566
+          AWS_ACCESS_KEY_ID: test
+          AWS_SECRET_ACCESS_KEY: test
+          AWS_REGION: us-east-1
+        run: go run ./stages/runner
+
+      - name: LocalStack logs on failure
+        if: failure()
+        run: docker logs localstack 2>&1 | tail -100 || true
