@@ -16,6 +16,14 @@ jobs:
         with:
           go-version-file: go.mod
 
+      # s06+ deploy with Terraform through tflocal. Lambda runs in Docker, via the socket mounted into LocalStack below.
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Install tflocal
+        run: pipx install terraform-local
+
       - name: Start LocalStack
         env:
           LOCALSTACK_AUTH_TOKEN: ${{ secrets.LOCALSTACK_AUTH_TOKEN }}
@@ -24,7 +32,8 @@ jobs:
             echo "::error::Add your LocalStack auth token as the repo secret LOCALSTACK_AUTH_TOKEN (Settings -> Secrets and variables -> Actions)."
             exit 1
           fi
-          docker run -d --name localstack -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN localstack/localstack:latest
+          docker run -d --name localstack -p 4566:4566 -e LOCALSTACK_AUTH_TOKEN \
+            -v /var/run/docker.sock:/var/run/docker.sock localstack/localstack:latest
           for i in $(seq 1 90); do
             curl -fs http://localhost:4566/_localstack/health >/dev/null && exit 0
             sleep 2

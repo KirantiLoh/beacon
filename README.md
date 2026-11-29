@@ -23,9 +23,11 @@ This repo works like a "build your own X" course. Every push runs the published 
 | s07 | Pipeline and CI/CD | 3.3 |
 | s08 | Monitor, cost, security | 4.1–4.3 |
 | s09 | GenAI layer: RAG, guardrails | 2.x |
-| p1–p3 | Port to real AWS (review only) | all |
+| p1 | Port data and search to real AWS (review only) | 1.1, 3.1–3.2, 4.3 |
+| p2 | Port training and deployment to SageMaker AI (review only) | 2.2–2.3, 3.1, 3.3, 4.1–4.2 |
+| p3 | Port the GenAI layer to Bedrock, then tear down (review only) | GenAI, 4.1, 4.3 |
 
-Tests for each new stage are added under `stages/` when that stage starts. They are black-box: contracts, fixtures and metric thresholds. **Don't edit `stages/`.** Move to the next stage by changing `.beacon/stage` once the current one is green and reviewed. Written answers for each stage go in `answers/`.
+Every stage is published under `stages/`: a brief (`README.md`) and black-box tests: contracts, fixtures and metric thresholds. Later stages sit there untouched until `.beacon/stage` reaches them. Their thresholds may be recalibrated before you start them. Port stages `p1`–`p3` have a brief but no tests: real AWS credentials never go into CI. **Don't edit `stages/`.** Move to the next stage by changing `.beacon/stage` once the current one is green and reviewed. Written answers for each stage go in `answers/`.
 
 ## Setup
 
@@ -37,9 +39,14 @@ Tests for each new stage are added under `stages/` when that stage starts. They 
 
 ```
 .beacon/stage      current stage
-stages/            published stage tests + runner (don't edit)
-cmd/  internal/    your code
+stages/            published briefs, tests and runner (don't edit)
+cmd/  internal/    your Go code
+infra/  deploy/    your Terraform and deploy script (s06+)
+labels/            your committed labels (s03)
+artifacts/sNN/     outputs CI can't produce (LLM, Ollama, SageMaker local mode), committed for grading (s04+)
 answers/           written answers per stage
 ```
+
+Some checks are **local-only** (they need Ollama or a running OpenSearch). They show as SKIP in CI. Run them with `BEACON_LOCAL=1 go run ./stages/runner` and paste the output into your answers.
 
 The first push is expected to fail. Stage s01 starts red until you write `cmd/ingest`.

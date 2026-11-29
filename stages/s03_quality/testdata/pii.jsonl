@@ -1,0 +1,13 @@
+{"doc_id":"pii-01","title":"","text":"Contact me at jane.doe@example.com for the spreadsheet.","absent":["jane.doe@example.com","@"],"present":["[EMAIL]","Contact me at","spreadsheet"]}
+{"doc_id":"pii-02","title":"","text":"Send it to j.smith+taxes@mail.example.co.uk or ask HR.","absent":["j.smith+taxes","@","example.co.uk"],"present":["[EMAIL]","ask HR"]}
+{"doc_id":"pii-03","title":"","text":"Call my broker at (212) 555-0147 before noon.","absent":["(212) 555-0147","0147"],"present":["[PHONE]","before noon"]}
+{"doc_id":"pii-04","title":"","text":"Office: 646-555-0199, fax 415.555.0123.","absent":["646-555-0199","415.555.0123","0199","0123"],"present":["[PHONE]","Office:","fax"]}
+{"doc_id":"pii-05","title":"","text":"From abroad dial +1 312 555 0110 any time.","absent":["312 555 0110","0110","+1"],"present":["[PHONE]","any time"]}
+{"doc_id":"pii-06","title":"","text":"My SSN is 123-45-6789, please keep it private.","absent":["123-45-6789","6789"],"present":["[SSN]","keep it private"]}
+{"doc_id":"pii-07","title":"","text":"Card 4111 1111 1111 1111 was charged twice.","absent":["4111 1111 1111 1111","1111"],"present":["[CARD]","charged twice"]}
+{"doc_id":"pii-08","title":"","text":"Use 5500-0000-0000-0004 for the deposit.","absent":["5500-0000-0000-0004","0004"],"present":["[CARD]","deposit"]}
+{"doc_id":"pii-09","title":"","text":"Amex 378282246310005 and old Visa 4222222222222 both declined.","absent":["378282246310005","4222222222222"],"present":["[CARD]","both declined"]}
+{"doc_id":"pii-10","title":"Mixed","text":"Email bob@example.org or call 555-867-5309; SSN 987-65-4320; card 6011 1111 1111 1117; $5,000 limit.","absent":["bob@example.org","555-867-5309","987-65-4320","6011 1111 1111 1117"],"present":["[EMAIL]","[PHONE]","[SSN]","[CARD]","$5,000 limit"]}
+{"doc_id":"ctl-01","title":"Controls","text":"I put $5,000 into my 401(k) on 2019-03-04 after Q3 2020 results showed 1.5% growth.","absent":[],"present":["$5,000","401(k)","2019-03-04","Q3 2020","1.5%"]}
+{"doc_id":"ctl-02","title":"Controls","text":"My account 12345 holds ISIN US0378331005 and order 4111111111111112 is pending.","absent":[],"present":["account 12345","ISIN US0378331005","4111111111111112"]}
+{"doc_id":"ctl-03","title":"","text":"Reference 4111 1111 1111 1112 is not a card because the checksum fails.","absent":[],"present":["4111 1111 1111 1112"]}

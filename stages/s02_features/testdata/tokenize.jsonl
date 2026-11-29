@@ -1,0 +1,17 @@
+{"in":"What is a 401(k)?","out":["what","401","k"]}
+{"in":"I saved $5,000 last year.","out":["i","saved","5","000","last","year"]}
+{"in":"U.S. stocks","out":["u","s","stocks"]}
+{"in":"long-term capital gains","out":["long","term","capital","gains"]}
+{"in":"Don't panic","out":["don","t","panic"]}
+{"in":"foo_bar","out":["foo","bar"]}
+{"in":"Café Über","out":["café","über"]}
+{"in":"日本株","out":["日本株"]}
+{"in":"","out":[]}
+{"in":"the and of","out":[]}
+{"in":"Is it THE best time to BUY?","out":["best","time","buy"]}
+{"in":"ETFs vs. Mutual Funds","out":["etfs","vs","mutual","funds"]}
+{"in":"tab\tseparated\twords\r","out":["tab","separated","words"]}
+{"in":"e-mail me at john.doe@example.com","out":["e","mail","me","john","doe","example","com"]}
+{"in":"Q3 2020: EPS rose 1.5%","out":["q3","2020","eps","rose","1","5"]}
+{"in":"Налог на доход","out":["налог","на","доход"]}
+{"in":"  leading and trailing  ","out":["leading","trailing"]}
