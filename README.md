@@ -4,6 +4,10 @@ A financial Q&A search and NLP engine, hand-written in Go, built stage by stage 
 
 Beacon retrieves posts from BEIR FiQA-2018 with BM25 and dense vectors, reranks them with a learning-to-rank model, tags each query's intent and each answer's sentiment, and writes cited answers behind a guardrail. It is built locally for free (LocalStack, SageMaker local mode, Ollama), then ported to real AWS.
 
+## Start here
+
+**Current stage: s01 Ingest.** Read [`stages/s01_ingest/README.md`](stages/s01_ingest/README.md). Every stage folder has a brief like it: your task, one-time setup, steps that each turn a check green, the contract, what each check means, and the review questions. `.beacon/stage` names the stage you're on. The same brief is in that week's lesson.
+
 ## How the stages work
 
 This repo works like a "build your own X" course. Every push runs the published tests for each stage up to the one named in `.beacon/stage`, against LocalStack in GitHub Actions. The run summary shows a pass/fail table for every check.
@@ -27,7 +31,7 @@ Tests for each new stage are added under `stages/` when that stage starts. They 
 
 1. Create a free LocalStack account (Hobby plan, non-commercial) and copy your auth token.
 2. Add it as the repo secret `LOCALSTACK_AUTH_TOKEN` (Settings → Secrets and variables → Actions), or run `gh secret set LOCALSTACK_AUTH_TOKEN`.
-3. Locally: `localstack start -d`, then `go run ./stages/runner`.
+3. Locally: start Docker, run `lstk start`, export the four LocalStack variables (see the stage brief), then `go run ./stages/runner`.
 
 ## Layout
 

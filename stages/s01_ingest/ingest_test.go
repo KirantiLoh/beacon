@@ -26,6 +26,8 @@ const (
 	stream      = "beacon-query-logs"
 	corpusRows  = 57638 // BEIR FiQA-2018 corpus
 	queriesRows = 6648  // BEIR FiQA-2018 queries (train + dev + test)
+	// FiQA docs whose text is empty in the source (checked 2026-11-29).
+	sourceEmptyText = 38
 )
 
 func TestBucketExists(t *testing.T) {
@@ -42,14 +44,15 @@ func TestCorpusParquet(t *testing.T) {
 	if dup := firstDuplicate(cols["doc_id"]); dup != "" {
 		t.Errorf("doc_id %q appears more than once", dup)
 	}
+	// The source has 38 docs with empty text. Keep them here; cleaning is s03's job.
 	empty := 0
 	for _, s := range cols["text"] {
 		if strings.TrimSpace(s) == "" {
 			empty++
 		}
 	}
-	if empty > 0 {
-		t.Errorf("%d corpus rows have empty text", empty)
+	if empty > sourceEmptyText {
+		t.Errorf("%d corpus rows have empty text, the source has only %d: text is being lost", empty, sourceEmptyText)
 	}
 }
 
