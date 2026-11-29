@@ -96,7 +96,7 @@ Every run file is a CSV with header `query_id,doc_id,rank`:
 | bm25 | ≥ 0.22 | Our reference BM25 (k1 = 0.9, b = 0.4, the s02 tokenizer) scores 0.235 |
 | dense | ≥ 0.25 | Published FiQA scores for small open embedding models are well above this |
 | hybrid | ≥ bm25 + 0.03 | Fusion should add what BM25 misses |
-| ltr | ≥ hybrid, and ≥ bm25 + 0.03 | A trained ranker with a dense feature should beat a fixed fusion rule |
+| ltr | ≥ bm25 + 0.03 | A trained ranker should beat the BM25 order it reranks. It isn't required to beat hybrid: it only reorders BM25's candidates, while hybrid also brings in documents only the dense run found. Review question 2 asks you to explain your result. |
 
 Your own bm25 number is the baseline for the last two rows, so a stronger BM25 raises the bar.
 
@@ -107,7 +107,7 @@ Your own bm25 number is the baseline for the last two rows, so a stronger BM25 r
 | `TestBM25Run` | bm25.csv follows the run-file rules; nDCG@10 ≥ 0.22 | The message names the first bad row or missing query |
 | `TestDenseRun` | dense.csv follows the rules; nDCG@10 ≥ 0.25 | Check the model card for query/document prefixes, and that you embed title + text |
 | `TestHybridRun` | hybrid.csv follows the rules; beats your bm25 by 0.03 | Fuse ranks, not raw scores; fuse deeper lists than the top 10 |
-| `TestLTRRun` | ltr.csv follows the rules; ≥ your hybrid and ≥ bm25 + 0.03 | Is the dense feature in? Did you group rows by query? Is dev nDCG in tuning.json much higher than test (leakage)? |
+| `TestLTRRun` | ltr.csv follows the rules; ≥ bm25 + 0.03 | Is the dense feature in? Did you group rows by query? Is dev nDCG in tuning.json much higher than test (leakage)? |
 | `TestRunDocIDsInCorpus` | Every doc_id in your valid run files exists in `fiqa/corpus.parquet` | "can't read" means LocalStack is down or s01 hasn't run: `lstk start`, then `go run ./stages/runner` |
 | `TestTuning` | tuning.json: a known strategy, ≥ 8 trials, best_index really is the best | The message names the field |
 | `TestOpenSearchIndex` | Local only. The domain, the k-NN mapping and setting, the doc count | A first-time domain takes minutes to come up in LocalStack; rerun when `DescribeDomain` shows an endpoint |
@@ -122,7 +122,7 @@ Your own bm25 number is the baseline for the last two rows, so a stronger BM25 r
 ## Review questions (`answers/s05.md`)
 
 1. **Tuning strategy.** SageMaker AMT offers Bayesian, random, grid and Hyperband. Which did you use, and which would you pick for a 2-hour budget with 6 hyperparameters? Explain early stopping and warm start, and when each saves money.
-2. **RRF vs LTR.** When is a fixed fusion rule good enough, and when is a trained ranker worth the extra pipeline? What does LTR need that RRF doesn't?
+2. **RRF vs LTR.** When is a fixed fusion rule good enough, and when is a trained ranker worth the extra pipeline? What does LTR need that RRF doesn't? Did your LTR beat your hybrid? Explain the result using the recall@100 of the candidates each one ranks.
 3. **XGBoost objective.** Which objective did you use (`rank:ndcg`, `rank:pairwise`, or another), and why? What does query grouping do?
 4. **Metrics.** nDCG@10 vs MRR vs recall@100: what each measures, and which one matters for (a) a search results page, (b) the retriever feeding a RAG prompt, (c) a candidate generator feeding a reranker.
 5. **Your numbers.** A table of nDCG@10 for the four runs and the best trial's dev score.
